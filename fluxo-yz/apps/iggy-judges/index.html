@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iggy Judges Your Spending · fluxo.yz</title>
+<meta name="claude:search" content="A playful spending tracker where you log a purchase and a deadpan one-eyed blue hamsa hand mascot called Iggy gives a verdict: approved, tolerated or no. It keeps a monthly score and a streak, and makes a vertical share card image of each verdict for Shorts and Stories.">
+<style>
+  :root{
+    --sky:#7cc8f2; --sky-d:#3a9ad6; --ink:#14213d; --paper:#fbf7ef; --red:#d7263d; --gold:#e8b931;
+    --ok:#2a9d5c; --meh:#e08e0b; --no:#d7263d; --line:#e6dfd0;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  main{max-width:520px;margin:0 auto;padding:20px 16px 60px}
+  header{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+  header h1{font-size:22px;margin:0;letter-spacing:-.3px}
+  header small{display:block;color:#6b6b6b;font-size:13px;font-weight:400}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0}
+  label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+  input,select{width:100%;padding:11px 12px;border:1px solid #cfc7b6;border-radius:10px;font:inherit;background:#fff}
+  .row{display:flex;gap:10px}.row>*{flex:1}
+  .seg{display:flex;gap:6px;flex-wrap:wrap}
+  .seg button{flex:1;min-width:30%;padding:10px 6px;border:1px solid #cfc7b6;border-radius:10px;background:#fff;font:inherit;font-size:14px;cursor:pointer}
+  .seg button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .btn{display:block;width:100%;padding:14px;border:0;border-radius:12px;background:var(--ink);color:#fff;font:600 17px/1 inherit;cursor:pointer;margin-top:14px}
+  .btn.alt{background:#fff;color:var(--ink);border:1px solid var(--ink)}
+  .verdict{display:flex;gap:14px;align-items:center}
+  .verdict .stamp{font:800 13px/1 inherit;letter-spacing:1px;padding:6px 8px;border-radius:6px;color:#fff;display:inline-block}
+  .verdict p{margin:6px 0 0;font-size:18px;font-weight:600}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+  .stats div{background:var(--paper);border-radius:12px;padding:10px 4px}
+  .stats b{display:block;font-size:24px}
+  .stats span{font-size:12px;color:#6b6b6b}
+  ul.log{list-style:none;padding:0;margin:0}
+  ul.log li{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
+  ul.log li:first-child{border-top:0}
+  .dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:6px;vertical-align:middle}
+  .muted{color:#6b6b6b;font-size:13px}
+  .hidden{display:none}
+  #iggy{width:96px;height:96px;flex:none}
+    @keyframes blink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+  footer{margin-top:24px;font-size:12px;color:#8a8a8a;text-align:center}
+  a{color:var(--sky-d)}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <svg id="iggyHead" width="56" height="56" viewBox="0 0 400 500" aria-hidden="true"></svg>
+    <div><h1>Iggy Judges Your Spending</h1><small>Log it. Iggy decides. He is not impressed.</small></div>
+  </header>
+
+  <section class="card" id="formCard">
+    <label for="what">What did you buy?</label>
+    <input id="what" maxlength="40" placeholder="e.g. third iced latte today" autocomplete="off">
+    <div class="row">
+      <div><label for="amt">How much?</label><input id="amt" type="number" inputmode="decimal" min="0" step="0.01" placeholder="6.50"></div>
+      <div><label for="cat">Category</label>
+        <select id="cat">
+          <option value="food">Food & drinks</option><option value="shop">Shopping</option><option value="fun">Fun & going out</option>
+          <option value="bills">Bills & rent</option><option value="health">Health</option><option value="learn">Learning</option>
+          <option value="gift">Gift</option><option value="sub">Subscription</option><option value="save">Savings / investing</option>
+        </select></div>
+    </div>
+    <label>Need or want?</label>
+    <div class="seg" data-key="need"><button data-v="need">Need</button><button data-v="want">Want</button><button data-v="impulse">Pure impulse</button></div>
+    <label>Will you still be glad in a month?</label>
+    <div class="seg" data-key="glad"><button data-v="yes">Yes</button><button data-v="maybe">Maybe</button><button data-v="no">Honestly, no</button></div>
+    <button class="btn" id="judge">Let Iggy judge</button>
+    <p class="muted" style="margin:10px 0 0">Your log stays on this device. Nothing is sent anywhere.</p>
+  </section>
+
+  <section class="card hidden" id="resultCard">
+    <div class="verdict">
+      <svg id="iggy" viewBox="0 0 400 500" aria-label="Iggy"></svg>
+      <div><span class="stamp" id="stamp"></span><p id="line"></p><div class="muted" id="sub"></div></div>
+    </div>
+    <img id="cardPrev" alt="Your Iggy verdict card" class="hidden" style="width:100%;border-radius:12px;margin-top:14px;border:1px solid var(--line)">
+    <p class="muted hidden" id="cardHint" style="margin:6px 0 0;text-align:center">Press and hold the card to save it, then post it.</p>
+    <div class="row">
+      <button class="btn alt" id="again">Log another</button>
+      <button class="btn" id="share">Share card</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="stats">
+      <div><b id="score">–</b><span>Iggy score this month</span></div>
+      <div><b id="streak">0</b><span>day streak, no "No"</span></div>
+      <div><b id="spent">0</b><span>logged this month</span></div>
+    </div>
+    <p class="muted" id="monthLine" style="margin:12px 0 0;text-align:center"></p>
+  </section>
+
+  <section class="card">
+    <div class="row" style="align-items:center"><strong>Recent verdicts</strong><select id="cur" style="max-width:110px;flex:none"><option>$</option><option>€</option><option>£</option><option>HK$</option><option>R$</option><option>¥</option></select></div>
+    <ul class="log" id="log"></ul>
+    <p class="muted" id="empty">Nothing logged yet. Iggy is waiting. Iggy is always waiting.</p>
+  </section>
+
+  <footer>Made by <a href="https://youtube.com/@fluxoyz" target="_blank" rel="noopener">fluxo.yz</a> · old abundance wisdom, made practical for your money.<br>For fun and reflection. Not financial advice.</footer>
+</main>
+
+<canvas id="cv" width="1080" height="1920" class="hidden"></canvas>
+
+<script>
+(() => {
+  // ---------- Iggy (sky-blue hamsa, one giant eye, arms crossed, deadpan) ----------
+  const IGGY = ` <g stroke="#14213D" stroke-width="28" stroke-linejoin="round" fill="#14213D"><rect x="40" y="200" width="62" height="150" rx="31" transform="rotate(-18 71 275)"/><rect x="298" y="200" width="62" height="150" rx="31" transform="rotate(18 329 275)"/><rect x="112" y="70" width="58" height="190" rx="29"/><rect x="171" y="44" width="58" height="210" rx="29"/><rect x="230" y="70" width="58" height="190" rx="29"/><rect x="88" y="170" width="224" height="250" rx="100"/><rect x="148" y="400" width="36" height="62" rx="14"/><rect x="216" y="400" width="36" height="62" rx="14"/><ellipse cx="158" cy="462" rx="34" ry="17"/><ellipse cx="242" cy="462" rx="34" ry="17"/></g> <g fill="#7CC6F2"><rect x="40" y="200" width="62" height="150" rx="31" transform="rotate(-18 71 275)"/><rect x="298" y="200" width="62" height="150" rx="31" transform="rotate(18 329 275)"/><rect x="112" y="70" width="58" height="190" rx="29"/><rect x="171" y="44" width="58" height="210" rx="29"/><rect x="230" y="70" width="58" height="190" rx="29"/><rect x="88" y="170" width="224" height="250" rx="100"/><rect x="148" y="400" width="36" height="62" rx="14"/><rect x="216" y="400" width="36" height="62" rx="14"/><ellipse cx="158" cy="462" rx="34" ry="17"/><ellipse cx="242" cy="462" rx="34" ry="17"/></g>  <g stroke="#5AAEE0" stroke-width="6" stroke-linecap="round" fill="none"> <path d="M128 150 h26 M187 125 h26 M246 150 h26"/> </g> <g fill="#F4B740" stroke="#14213D" stroke-width="4"> <circle cx="141" cy="104" r="8"/><circle cx="200" cy="78" r="8"/><circle cx="259" cy="104" r="8"/> </g>  <defs><clipPath id="eyeclip"><ellipse cx="200" cy="262" rx="74" ry="62"/></clipPath></defs> <ellipse cx="200" cy="262" rx="86" ry="74" fill="#F4B740" stroke="#14213D" stroke-width="7"/> <ellipse cx="200" cy="262" rx="74" ry="62" fill="#FFFFFF"/> <g clip-path="url(#eyeclip)"> <circle cx="200" cy="270" r="36" fill="#14213D"/> <circle cx="200" cy="270" r="27" fill="#2F6FA8"/> <circle cx="200" cy="270" r="14" fill="#14213D"/> <circle cx="212" cy="260" r="7" fill="#FFFFFF"/> <rect x="121" y="195" width="158" height="64.51999999999998" fill="#4C9BD0"/> <line x1="126" y1="259.52" x2="274" y2="259.52" stroke="#14213D" stroke-width="9"/> </g> <ellipse cx="200" cy="262" rx="74" ry="62" fill="none" stroke="#14213D" stroke-width="8"/>  <rect x="142" y="166" width="116" height="12" rx="6" fill="#14213D"/>  <g stroke-linecap="round"> <line x1="104" y1="352" x2="262" y2="392" stroke="#14213D" stroke-width="44"/> <line x1="104" y1="352" x2="262" y2="392" stroke="#5AAEE0" stroke-width="22"/> <line x1="296" y1="352" x2="138" y2="392" stroke="#14213D" stroke-width="44"/> <line x1="296" y1="352" x2="138" y2="392" stroke="#7CC6F2" stroke-width="22"/> </g> <circle cx="268" cy="392" r="17" fill="#5AAEE0" stroke="#14213D" stroke-width="8"/> <circle cx="132" cy="392" r="17" fill="#7CC6F2" stroke="#14213D" stroke-width="8"/>`;
+  document.getElementById('iggy').innerHTML = IGGY;
+  document.getElementById('iggyHead').innerHTML = IGGY;
+
+  // ---------- state ----------
+  const KEY = 'iggy-judges-v1';
+  let st; try { st = JSON.parse(localStorage.getItem(KEY)) || null; } catch(_) { st = null; }
+  st = st || {log:[], cur:'$'};
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(_){} };
+  const sel = {need:null, glad:null};
+  const $ = id => document.getElementById(id);
+  $('cur').value = st.cur || '$';
+  $('cur').onchange = e => { st.cur = e.target.value; save(); render(); };
+
+  document.querySelectorAll('.seg').forEach(seg => {
+    seg.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      seg.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+      sel[seg.dataset.key] = b.dataset.v;
+    });
+  });
+
+  // ---------- the judging ----------
+  const LINES = {
+    approved: [
+      "Approved. Don't let it go to your head.",
+      "Fine. I've seen worse. Today, even.",
+      "Acceptable. Your ancestors nod, briefly.",
+      "Good purchase. I'm as surprised as you are.",
+      "Approved. Write it down before you ruin it.",
+      "Money with a purpose. Rare. Noted."
+    ],
+    meh: [
+      "I'll allow it. I won't forget it.",
+      "Hm. The eye has seen. The eye is undecided.",
+      "Not a crime. Not a strategy either.",
+      "Technically legal. Spiritually questionable.",
+      "Fine. But it was a want wearing a need costume.",
+      "Neutral. Like your savings account."
+    ],
+    no: [
+      "No.",
+      "I watched you do that. I'm still watching.",
+      "Your wealth corner just flinched.",
+      "That money had dreams.",
+      "Impulse detected. Wallet weeping.",
+      "Bold of you to log this. Bolder to buy it.",
+      "Future you called. Future you is upset."
+    ],
+    save: [
+      "Saving? Approved. Iggy almost smiled. Almost.",
+      "Money going into your future. Finally, a plot twist.",
+      "Approved. This is the way."
+    ]
+  };
+  const pick = a => a[Math.floor(Math.random()*a.length)];
+
+  function judge(e){
+    let s = 0;
+    s += {need:2, want:0, impulse:-2}[e.need];
+    s += {yes:2, maybe:0, no:-3}[e.glad];
+    s += {bills:2, health:2, learn:1, save:3, gift:1, food:0, fun:-1, shop:-1, sub:-1}[e.cat];
+    if (e.need !== 'need' && e.amt >= 100) s -= 1;
+    if (e.need !== 'need' && e.amt >= 500) s -= 1;
+    // same category spending spree today
+    const today = new Date().toDateString();
+    const sameToday = st.log.filter(x => new Date(x.t).toDateString() === today && x.cat === e.cat && x.need !== 'need').length;
+    if (sameToday >= 2) s -= 1;
+    const v = s >= 3 ? 'approved' : s >= 0 ? 'meh' : 'no';
+    const line = e.cat === 'save' && v === 'approved' ? pick(LINES.save)
+      : (sameToday >= 2 && v !== 'approved') ? `Number ${sameToday+1} today in this category. I counted.`
+      : pick(LINES[v]);
+    return {v, line};
+  }
+
+  const LABEL = {approved:'IGGY APPROVED', meh:'IGGY TOLERATES', no:'IGGY SAYS NO'};
+  const COLOR = {approved:'#2a9d5c', meh:'#e08e0b', no:'#d7263d'};
+  let last = null;
+
+  $('judge').onclick = () => {
+    const what = $('what').value.trim(), amt = parseFloat($('amt').value);
+    if (!what || !(amt >= 0) || !sel.need || !sel.glad) {
+      $('judge').textContent = 'Iggy needs all four answers'; setTimeout(()=>$('judge').textContent='Let Iggy judge',1600); return;
+    }
+    const e = {what, amt, cat:$('cat').value, need:sel.need, glad:sel.glad, t:Date.now()};
+    Object.assign(e, judge(e));
+    st.log.unshift(e); st.log = st.log.slice(0, 500); save();
+    last = e; showResult(e); render();
+  };
+
+  function showResult(e){
+    $('formCard').classList.add('hidden'); $('resultCard').classList.remove('hidden');
+    $('stamp').textContent = LABEL[e.v]; $('stamp').style.background = COLOR[e.v];
+    $('line').textContent = e.line;
+    $('sub').textContent = `${e.what} · ${fmt(e.amt)}`;
+  }
+  $('again').onclick = () => {
+    $('resultCard').classList.add('hidden'); $('formCard').classList.remove('hidden'); $('cardPrev').classList.add('hidden'); $('cardHint').classList.add('hidden');
+    $('what').value=''; $('amt').value=''; sel.need=sel.glad=null;
+    document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',false));
+    $('what').focus();
+  };
+
+  // ---------- stats ----------
+  const fmt = n => (st.cur||'$') + (Math.round(n*100)/100).toLocaleString(undefined,{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
+  function monthItems(){ const d=new Date(); return st.log.filter(x=>{const t=new Date(x.t);return t.getMonth()===d.getMonth()&&t.getFullYear()===d.getFullYear();}); }
+  function score(items){
+    if (!items.length) return null;
+    const pts = items.reduce((a,x)=>a+({approved:100,meh:55,no:0}[x.v]),0);
+    return Math.round(pts/items.length);
+  }
+  function streak(){
+    // consecutive days (ending today or yesterday) with at least one log and no "no"
+    const days = {};
+    st.log.forEach(x=>{const k=new Date(x.t).toDateString(); days[k]=days[k]||{n:0,no:0}; days[k].n++; if(x.v==='no')days[k].no++;});
+    let n=0, d=new Date();
+    if (!days[d.toDateString()]) d.setDate(d.getDate()-1);
+    while (days[d.toDateString()] && !days[d.toDateString()].no){ n++; d.setDate(d.getDate()-1); }
+    return n;
+  }
+  function rank(s){
+    if (s===null) return 'Log a purchase to get your first score.';
+    if (s>=85) return 'Iggy rank: Wealth Corner Guardian. He will deny he said this.';
+    if (s>=65) return 'Iggy rank: Mostly Sensible Mortal.';
+    if (s>=45) return 'Iggy rank: Professional Treat Yourself-er.';
+    return 'Iggy rank: Wallet Arsonist. The eye is open. Always.';
+  }
+  function render(){
+    const m = monthItems(), s = score(m);
+    $('score').textContent = s===null?'–':s;
+    $('streak').textContent = streak();
+    $('spent').textContent = fmt(m.reduce((a,x)=>a+x.amt,0));
+    $('monthLine').textContent = rank(s);
+    const ul = $('log'); ul.innerHTML='';
+    st.log.slice(0,12).forEach(x=>{
+      const li=document.createElement('li');
+      const l=document.createElement('span'); l.innerHTML=`<i class="dot" style="background:${COLOR[x.v]}"></i>`; l.append(x.what);
+      const r=document.createElement('span'); r.textContent=fmt(x.amt); r.style.whiteSpace='nowrap';
+      li.append(l,r); ul.append(li);
+    });
+    $('empty').classList.toggle('hidden', st.log.length>0);
+  }
+  render();
+
+  // ---------- share card (1080x1920, made for Shorts / Stories) ----------
+  function wrap(ctx, text, x, y, maxW, lh){
+    const words=text.split(' '); let line='', lines=[];
+    words.forEach(w=>{const t=line?line+' '+w:w; if(ctx.measureText(t).width>maxW&&line){lines.push(line);line=w;}else line=t;});
+    lines.push(line); lines.forEach((l,i)=>ctx.fillText(l,x,y+i*lh)); return lines.length;
+  }
+  async function makeCard(e){
+    const cv=$('cv'), ctx=cv.getContext('2d');
+    ctx.fillStyle='#fbf7ef'; ctx.fillRect(0,0,1080,1920);
+    ctx.fillStyle=COLOR[e.v]; ctx.fillRect(0,0,1080,22); ctx.fillRect(0,1898,1080,22);
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="600" height="720">${IGGY}</svg>`;
+    const img = new Image(); img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+    await img.decode();
+    ctx.drawImage(img,240,170,600,720);
+    ctx.textAlign='center'; ctx.fillStyle='#14213d';
+    ctx.font='700 46px system-ui,sans-serif'; ctx.fillText('I logged:',540,1010);
+    ctx.font='800 64px system-ui,sans-serif'; wrap(ctx,`${e.what} · ${fmt(e.amt)}`,540,1095,940,76);
+    // stamp
+    ctx.save(); ctx.translate(540,1330); ctx.rotate(-0.06);
+    ctx.font='900 92px system-ui,sans-serif'; const w=ctx.measureText(LABEL[e.v]).width+70;
+    ctx.strokeStyle=COLOR[e.v]; ctx.lineWidth=12; ctx.strokeRect(-w/2,-80,w,124);
+    ctx.fillStyle=COLOR[e.v]; ctx.fillText(LABEL[e.v],0,12); ctx.restore();
+    ctx.fillStyle='#14213d'; ctx.font='italic 600 54px system-ui,sans-serif';
+    wrap(ctx,`“${e.line}”`,540,1530,900,68);
+    const s=score(monthItems());
+    ctx.font='500 38px system-ui,sans-serif'; ctx.fillStyle='#6b6b6b';
+    ctx.fillText(s===null?'':`My Iggy score this month: ${s}/100`,540,1730);
+    ctx.font='700 40px system-ui,sans-serif'; ctx.fillStyle='#3a9ad6';
+    ctx.fillText('Get judged too · @fluxoyz',540,1820);
+    return new Promise(r=>cv.toBlob(r,'image/png'));
+  }
+  $('share').onclick = async () => {
+    if(!last) return;
+    const blob = await makeCard(last);
+    const url = URL.createObjectURL(blob);
+    $('cardPrev').src = url; $('cardPrev').classList.remove('hidden'); $('cardHint').classList.remove('hidden');
+    const file = new File([blob],'iggy-verdict.png',{type:'image/png'});
+    if (navigator.canShare && navigator.canShare({files:[file]})) {
+      try { await navigator.share({files:[file], title:'Iggy judged my spending'}); return; } catch(_){}
+    }
+    try { const a=document.createElement('a'); a.href=url; a.download='iggy-verdict.png'; a.click(); } catch(_){}
+  };
+})();
+</script>
+</body>
+</html>

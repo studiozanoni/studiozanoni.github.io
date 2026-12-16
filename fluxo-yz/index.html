@@ -1,184 +1,182 @@
 <!doctype html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>fluxo.yz — agendas, planners e planilhas para organizar a vida e o dinheiro</title>
-<meta name="description" content="Agendas, planners e planilhas digitais para organizar o orçamento, o 13º, o Natal, o casamento e o ano de 2027. Pix ou cartão, acesso na hora.">
-<meta name="theme-color" content="#6C2BFF">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="assets/site.css">
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>fluxo.yz · Old abundance wisdom, made practical for your money</title>
+<meta name="description" content="Feng shui, Taoism and Kabbalah money wisdom turned into printables and free apps. Lunar New Year 2027, zodiac, money planners and more.">
 <link rel="canonical" href="https://studiozanoni.github.io/fluxo-yz/">
+<meta name="theme-color" content="#14213d">
+<meta property="og:title" content="fluxo.yz · Old abundance wisdom, made practical for your money">
+<meta property="og:description" content="Feng shui, Taoism and Kabbalah money wisdom you can actually use. Meet Iggy. He is judging you.">
+<meta property="og:image" content="https://studiozanoni.github.io/fluxo-yz/assets/img/fire-goat-abundance-kit.jpg">
 <meta property="og:type" content="website">
-<meta property="og:locale" content="pt_BR">
-<meta property="og:site_name" content="fluxo.yz">
-<meta property="og:title" content="fluxo.yz — agendas, planners e planilhas">
-<meta property="og:description" content="Organize o dinheiro, a rotina e os grandes momentos. Pix ou cartão, acesso na hora.">
-<meta property="og:url" content="https://studiozanoni.github.io/fluxo-yz/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2064%2064%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22%2314213d%22/%3E%3Cpath%20d%3D%22M17%2020h30v6H35v20h-6V26H17z%22%20fill%3D%22%23fbf7ef%22/%3E%3Cpath%20d%3D%22M23%2046l12-26h7L30%2046z%22%20fill%3D%22%237cc8f2%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,800&family=Inter:wght@400;600;700&family=Noto+Serif+SC:wght@600&display=swap">
 <script defer src="assets/analytics.js"></script>
-</head>
+<style>
+:root{--sky:#7cc8f2;--sky-d:#2f86c4;--sky-s:#e6f4fc;--ink:#14213d;--ink-2:#46526b;--paper:#fbf7ef;--card:#fff;--red:#c8202f;--gold:#c9a24a;--line:#e7e0d2;
+--display:"Fraunces",Georgia,serif;--body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--han:"Noto Serif SC","Songti SC",serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 max(22px,env(safe-area-inset-left))}
+h1,h2,h3{font-family:var(--display);line-height:1.08;letter-spacing:-.015em;margin:0;text-wrap:balance}
+h2{font-size:clamp(1.9rem,4vw,2.7rem);font-weight:700}h3{font-weight:700}
+.eyebrow{font-size:.76rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--sky-d)}
+.btn{display:inline-flex;align-items:center;gap:.5em;font-weight:700;text-decoration:none;padding:15px 26px;border-radius:999px;border:1.5px solid var(--ink);transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-main{background:var(--ink);color:#fff}.btn-main:hover{background:#22325a}
+.btn-ghost{background:transparent}
+a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:20px 0}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-weight:800;font-size:1.25rem}.logo svg{width:36px;height:36px}
+.top nav{display:flex;gap:28px;font-weight:600;font-size:.94rem}.top nav a{text-decoration:none}.top nav a:hover{color:var(--sky-d)}
+.hero{background:var(--sky-s)}
+.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;padding:36px 0 72px}
+.hero h1{font-size:clamp(2.5rem,6vw,4.4rem);font-weight:800;margin:14px 0 18px}.hero h1 em{font-style:italic;font-weight:500;color:var(--sky-d)}
+.lead{font-size:1.15rem;color:var(--ink-2);max-width:46ch;margin:0 0 28px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}.note{margin-top:14px;font-size:.86rem;color:var(--ink-2)}
+.iggy-box{position:relative;justify-self:center;width:min(340px,78vw)}
+.bubble{position:absolute;top:-4px;right:-14px;background:#fff;border:1.5px solid var(--ink);border-radius:16px;padding:9px 14px;font-weight:700;font-size:.92rem;transform:rotate(3deg)}
+.bubble::after{content:"";position:absolute;left:28px;bottom:-9px;width:14px;height:14px;background:#fff;border-right:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);transform:rotate(45deg)}
+.trio{background:var(--ink);color:var(--paper)}.trio .wrap{display:grid;grid-template-columns:repeat(3,1fr)}
+.trio div div{padding:26px 24px;border-left:1px solid #2c3a5c}.trio div div:first-child{border-left:0;padding-left:0}
+.trio b{font-family:var(--display);font-size:1.2rem;display:block;color:var(--sky)}.trio span{font-size:.93rem;color:#c3cbdd}
+section.block{padding:92px 0 0}.head{max-width:660px;margin-bottom:34px}.head p{color:var(--ink-2);margin:12px 0 0}
+.headrow{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:30px}.headrow .head{margin:0}
+/* featured */
+.feature{display:grid;grid-template-columns:1.1fr 1fr;gap:44px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:30px}
+.feature img{width:100%;height:auto;border-radius:16px}
+.badge{display:inline-block;background:#f6ecd2;color:#7a5c17;font-weight:700;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
+.feature h2{margin:12px 0 6px}.price{font-family:var(--display);font-size:1.9rem;font-weight:700;margin:4px 0}
+ul.ticks{list-style:none;padding:0;margin:16px 0 26px}ul.ticks li{padding-left:26px;position:relative;margin:8px 0;color:var(--ink-2)}
+ul.ticks li::before{content:"";position:absolute;left:0;top:.5em;width:10px;height:10px;border-radius:50%;background:var(--sky);box-shadow:0 0 0 3px var(--sky-s)}
+/* collections */
+.jump{display:flex;flex-wrap:wrap;gap:8px}.jump a{text-decoration:none;font-size:.88rem;font-weight:600;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card)}.jump a:hover{border-color:var(--ink)}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.col{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;scroll-margin-top:20px;transition:box-shadow .2s}
+.col:hover{box-shadow:0 18px 40px -24px rgba(20,33,61,.45)}
+.cover{position:relative;display:grid;place-items:center;aspect-ratio:16/10;text-decoration:none;overflow:hidden}
+.cover::before{content:"";position:absolute;inset:14px;border:1px solid currentColor;opacity:.28;border-radius:14px}
+.glyph{font-family:var(--han);font-size:clamp(4.2rem,8vw,5.6rem);line-height:1;transition:transform .3s}
+.col:hover .glyph{transform:scale(1.06)}
+.count{position:absolute;left:26px;bottom:24px;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.col-lny .cover{background:#b3202c;color:#f4d58d}
+.col-zodiac .cover{background:var(--ink);color:var(--sky)}
+.col-money .cover{background:#1f5f4a;color:#e9dcb4}
+.col-party .cover{background:#2a2333;color:#d9b45c}
+.col-kids .cover{background:#f2c75c;color:#8a2b1f}
+.col-sellers .cover{background:var(--sky);color:var(--ink)}
+.cbody{padding:24px 26px 26px;display:flex;flex-direction:column;flex:1}
+.cbody h3{font-size:1.4rem}.cbody>p{color:var(--ink-2);margin:6px 0 16px;font-size:.96rem}
+ul.picks{list-style:none;margin:0 0 18px;padding:0;border-top:1px solid var(--line);flex:1}
+ul.picks a{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);text-decoration:none;font-size:.94rem}
+ul.picks a:hover span{color:var(--sky-d)}ul.picks b{font-weight:600;color:var(--ink-2);white-space:nowrap}
+.more{font-weight:700;text-decoration:none;color:var(--sky-d)}
+/* apps */
+.apps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.app{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;text-decoration:none;display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
+.app:hover{border-color:var(--ink);transform:translateY(-3px)}
+.app .ico{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:1.5rem;margin-bottom:16px}
+.app h3{font-size:1.25rem}.app p{color:var(--ink-2);margin:8px 0 16px;flex:1;font-size:.96rem}.app .go{font-weight:700;color:var(--sky-d)}
+/* video */
+.video{display:grid;grid-template-columns:1.25fr 1fr;gap:44px;align-items:center}
+.thumb{position:relative;display:block;border-radius:22px;overflow:hidden}.thumb img{width:100%;height:auto}
+.play{position:absolute;right:18px;bottom:18px;width:60px;height:60px;border-radius:50%;background:var(--red);display:grid;place-items:center;border:3px solid #fff}
+.play::before{content:"";border-left:20px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:5px}
+.faq{max-width:780px}details{border-bottom:1px solid var(--line);padding:18px 0}
+summary{cursor:pointer;font-weight:700;font-size:1.04rem;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";font-family:var(--display);font-size:1.4rem;line-height:1;color:var(--sky-d)}details[open] summary::after{content:"–"}
+details p{color:var(--ink-2);margin:10px 0 0}
+.final{margin-top:96px;background:var(--ink);color:var(--paper);padding:70px 0;text-align:center}
+.final h2{color:#fff;margin-bottom:12px}.final p{color:#c3cbdd;margin:0 auto 28px;max-width:48ch}
+.final .ctas{justify-content:center}.final .btn-main{background:var(--sky);color:var(--ink);border-color:var(--sky)}.final .btn-ghost{color:#fff;border-color:#fff}
+footer{background:var(--ink);color:#8e99b3;font-size:.88rem;border-top:1px solid #2c3a5c;padding:22px 0 36px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}footer a{color:#c3cbdd}
+.consent{position:fixed!important;left:16px;right:16px;bottom:16px;z-index:50;max-width:560px!important;margin:0 auto!important;background:var(--ink);color:#e6ebf5;border-radius:18px;padding:16px 18px!important;font-size:.9rem;box-shadow:0 18px 40px -12px rgba(0,0,0,.4)}
+.consent p{margin:0 0 10px}.consent button{font:inherit;font-weight:700;border-radius:999px!important;border:1px solid #c3cbdd;background:transparent;color:#fff;padding:7px 14px!important}
+.consent div button:first-of-type{background:var(--sky);color:var(--ink);border-color:var(--sky)}.consent>button{display:none}.consent div[hidden]{display:none}
+footer .consent{position:static!important;background:none;box-shadow:none;padding:0!important;margin:0!important;max-width:none!important;flex-basis:100%}footer .consent>button{display:inline-block;border:0;padding:0!important;color:#8e99b3;font-weight:400;text-decoration:underline;cursor:pointer}footer .consent div{position:fixed;left:16px;right:16px;bottom:16px;max-width:560px;margin:0 auto;background:var(--ink);border:1px solid #2c3a5c;border-radius:18px;padding:16px 18px;z-index:50}
+@media(max-width:900px){.cols,.apps{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){
+ .hero-grid,.feature,.video{grid-template-columns:1fr}.iggy-box{order:-1;width:min(220px,58vw)}
+ .cols,.apps,.trio .wrap{grid-template-columns:1fr}.trio div div{border-left:0;padding-left:0;border-top:1px solid #2c3a5c}.trio div div:first-child{border-top:0}
+ .top nav{display:none}.cols{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 -22px;padding:0 22px 10px;scrollbar-width:none}.cols::-webkit-scrollbar{display:none}.col{flex:0 0 84%;scroll-snap-align:start}.cover{aspect-ratio:16/8}.jump{display:none}section.block{padding-top:68px}.feature{padding:20px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head>
 <body>
-<a class="skip" href="#conteudo">Pular para o conteúdo</a>
-<header class="site-header"><div class="wrap"><div class="bar">
-  <a class="logo" href="index.html" aria-label="fluxo.yz, página inicial"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#6C2BFF"/><path d="M8 12.5c3-3.2 5.6-3.2 8 0s5 3.2 8 0" fill="none" stroke="#C6FF3D" stroke-width="3" stroke-linecap="round"/><path d="M8 20.5c3-3.2 5.6-3.2 8 0s5 3.2 8 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><span>fluxo<b>.yz</b></span></a>
-  <nav class="nav" aria-label="Principal">
-    <a href="index.html#gratis" class="hide-sm">Grátis</a>
-    <a href="en/index.html" class="hide-sm">English</a>
-    <a href="ofertas/index.html" class="cta-nav">Produtos</a>
-  </nav>
-</div></div></header>
-<main id="conteudo">
-<section class="hero"><div class="wrap hero-grid">
-  <div>
-    <span class="sticker s-lime"><span class="emoji" aria-hidden="true">✨</span>Agendas · Planners · Planilhas</span>
-    <h1>Bora organizar o dinheiro <span class="hl">sem drama</span>.</h1>
-    <p class="lead">Agendas, planners e planilhas feitos para o Brasil: valores em R$, datas em dd/mm, 13º e Pix. Comprou, o acesso chega na hora.</p>
-    <div class="hero-ctas">
-      <a class="btn btn-lime" href="#produtos">Ver os produtos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
-      <a class="btn btn-white" href="https://pay.kiwify.com.br/gpDDOzI?utm_source=landing&amp;utm_medium=site&amp;utm_campaign=lp-nov26&amp;utm_content=hero"><span class="emoji" aria-hidden="true">🎄</span>Kit Fim de Ano · R$ 19,90</a>
-    </div>
-    <p class="hero-note">Arquivos digitais. Nenhum item físico é enviado.</p>
-  </div>
-  <div class="hero-stage" aria-hidden="true">
-    <figure class="frame f2" style="margin:0"><span class="lbl"><span>🌸 Mulher Virtuosa</span><span>R$ 27,90</span></span><img src="assets/img/mulher-virtuosa-2027.svg" width="760" height="570" alt="Agenda da Mulher Virtuosa 2027" loading="lazy" decoding="async"></figure>
-    <figure class="frame f1" style="margin:0"><span class="lbl"><span>🎄 Kit Fim de Ano</span><span>R$ 19,90</span></span><img src="assets/img/kit-fim-de-ano.svg" width="760" height="570" alt="Kit Fim de Ano Sem Dívidas" loading="eager" fetchpriority="high" decoding="async"></figure>
-    <figure class="frame f3" style="margin:0"><span class="lbl"><span>💍 Casamento</span><span>R$ 47</span></span><img src="assets/img/planner-casamento.svg" width="600" height="600" alt="Planner de Casamento Brasil — Planilha + Pasta do Grande Dia" loading="lazy" decoding="async"></figure>
-    <span class="float a sticker s-sun"><span class="emoji">⚡</span>Acesso na hora</span>
-    <span class="float b sticker s-white">Pix ✓</span>
-    <span class="ring"><svg viewBox="0 0 120 120"><defs><path id="rp" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs><text><textPath href="#rp" textLength="272" lengthAdjust="spacing">PIX OU CARTÃO ✦ ACESSO NA HORA ✦ </textPath></text></svg><span class="emoji">⚡</span></span>
-    <span class="float c sticker s-cyan"><span class="emoji">🇧🇷</span>Feito para o Brasil</span>
-  </div>
+<header class="hero"><div class="wrap">
+ <div class="top"><a class="logo" href="./"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="32" fill="#14213d"/><path d="M17 20h30v6H35v20h-6V26H17z" fill="#fbf7ef"/><path d="M23 46l12-26h7L30 46z" fill="#7cc8f2"/></svg><span>fluxo.yz</span></a>
+  <nav aria-label="Main"><a href="#shop">Shop</a><a href="#apps">Free apps</a><a href="#watch">Watch</a><a href="https://www.etsy.com/shop/FluxoYZ?utm_source=fluxoyz_site&utm_medium=website&utm_campaign=site_en_dec26&utm_content=nav">Etsy</a></nav></div>
+ <div class="hero-grid"><div>
+  <span class="eyebrow">Feng shui · Taoism · Kabbalah</span>
+  <h1>Old abundance wisdom, <em>made practical</em> for your money.</h1>
+  <p class="lead">Centuries of money wisdom, turned into printables and small apps you can use tonight. No mystic fog. Just the useful part, and Iggy keeping an eye on your spending.</p>
+  <div class="ctas"><a class="btn btn-main" href="https://www.etsy.com/listing/4637079445?utm_source=fluxoyz_site&utm_medium=website&utm_campaign=site_en_dec26&utm_content=hero">Get the 2027 Fire Goat Kit · $6.99</a><a class="btn btn-ghost" href="https://youtu.be/tWUd1X2U4Pw">&#9654; Watch the 2027 guide</a></div>
+  <div class="note">Instant download on Etsy · A4 and US Letter</div>
+ </div><div class="iggy-box"><div class="bubble">I saw that purchase.</div><svg viewBox="0 0 400 500" role="img" aria-label="Iggy, a sky-blue hamsa hand with one big eye, arms crossed"> <g stroke="#14213D" stroke-width="28" stroke-linejoin="round" fill="#14213D"><rect x="40" y="200" width="62" height="150" rx="31" transform="rotate(-18 71 275)"></rect><rect x="298" y="200" width="62" height="150" rx="31" transform="rotate(18 329 275)"></rect><rect x="112" y="70" width="58" height="190" rx="29"></rect><rect x="171" y="44" width="58" height="210" rx="29"></rect><rect x="230" y="70" width="58" height="190" rx="29"></rect><rect x="88" y="170" width="224" height="250" rx="100"></rect><rect x="148" y="400" width="36" height="62" rx="14"></rect><rect x="216" y="400" width="36" height="62" rx="14"></rect><ellipse cx="158" cy="462" rx="34" ry="17"></ellipse><ellipse cx="242" cy="462" rx="34" ry="17"></ellipse></g> <g fill="#7CC6F2"><rect x="40" y="200" width="62" height="150" rx="31" transform="rotate(-18 71 275)"></rect><rect x="298" y="200" width="62" height="150" rx="31" transform="rotate(18 329 275)"></rect><rect x="112" y="70" width="58" height="190" rx="29"></rect><rect x="171" y="44" width="58" height="210" rx="29"></rect><rect x="230" y="70" width="58" height="190" rx="29"></rect><rect x="88" y="170" width="224" height="250" rx="100"></rect><rect x="148" y="400" width="36" height="62" rx="14"></rect><rect x="216" y="400" width="36" height="62" rx="14"></rect><ellipse cx="158" cy="462" rx="34" ry="17"></ellipse><ellipse cx="242" cy="462" rx="34" ry="17"></ellipse></g>  <g stroke="#5AAEE0" stroke-width="6" stroke-linecap="round" fill="none"> <path d="M128 150 h26 M187 125 h26 M246 150 h26"></path> </g> <g fill="#F4B740" stroke="#14213D" stroke-width="4"> <circle cx="141" cy="104" r="8"></circle><circle cx="200" cy="78" r="8"></circle><circle cx="259" cy="104" r="8"></circle> </g>  <defs><clipPath id="eyeclip"><ellipse cx="200" cy="262" rx="74" ry="62"></ellipse></clipPath></defs> <ellipse cx="200" cy="262" rx="86" ry="74" fill="#F4B740" stroke="#14213D" stroke-width="7"></ellipse> <ellipse cx="200" cy="262" rx="74" ry="62" fill="#FFFFFF"></ellipse> <g clip-path="url(#eyeclip)"> <circle cx="200" cy="270" r="36" fill="#14213D"></circle> <circle cx="200" cy="270" r="27" fill="#2F6FA8"></circle> <circle cx="200" cy="270" r="14" fill="#14213D"></circle> <circle cx="212" cy="260" r="7" fill="#FFFFFF"></circle> <rect x="121" y="195" width="158" height="64.51999999999998" fill="#4C9BD0"></rect> <line x1="126" y1="259.52" x2="274" y2="259.52" stroke="#14213D" stroke-width="9"></line> </g> <ellipse cx="200" cy="262" rx="74" ry="62" fill="none" stroke="#14213D" stroke-width="8"></ellipse>  <rect x="142" y="166" width="116" height="12" rx="6" fill="#14213D"></rect>  <g stroke-linecap="round"> <line x1="104" y1="352" x2="262" y2="392" stroke="#14213D" stroke-width="44"></line> <line x1="104" y1="352" x2="262" y2="392" stroke="#5AAEE0" stroke-width="22"></line> <line x1="296" y1="352" x2="138" y2="392" stroke="#14213D" stroke-width="44"></line> <line x1="296" y1="352" x2="138" y2="392" stroke="#7CC6F2" stroke-width="22"></line> </g> <circle cx="268" cy="392" r="17" fill="#5AAEE0" stroke="#14213D" stroke-width="8"></circle> <circle cx="132" cy="392" r="17" fill="#7CC6F2" stroke="#14213D" stroke-width="8"></circle></svg></div></div>
+</div></header>
+<div class="trio"><div class="wrap">
+ <div><b>Feng shui</b><span>Where money flows in your home, and what to clear first.</span></div>
+ <div><b>Taoism</b><span>Spend with the current, not against it. Less force, more flow.</span></div>
+ <div><b>Kabbalah</b><span>Giving, gratitude and intention as a money habit, not a mood.</span></div>
+</div></div>
+<main>
+<section class="block" id="kit"><div class="wrap"><div class="feature">
+ <img src="assets/img/fire-goat-abundance-kit.jpg" alt="2027 Fire Goat Abundance Kit printable pages" width="1200" height="900">
+ <div><span class="badge">The Fire Goat year starts 4 Feb 2027</span><h2>2027 Fire Goat Abundance Kit</h2><div class="price">$6.99</div>
+  <ul class="ticks"><li>Your 2027 home wealth map: the wealth corner and the trouble spots</li><li>All 12 zodiac signs, with one money move each</li><li>New Year countdown: 8 key dates, one small action each</li><li>Red envelope planner and a monthly abundance tracker</li></ul>
+  <a class="btn btn-main" href="https://www.etsy.com/listing/4637079445?utm_source=fluxoyz_site&utm_medium=website&utm_campaign=site_en_dec26&utm_content=feature">Get it on Etsy</a><div class="note">10 printable pages · A4 and US Letter · not financial advice</div></div>
+</div></div></section>
+<section class="block" id="shop"><div class="wrap">
+ <div class="headrow"><div class="head"><span class="eyebrow">The shop</span><h2>Six collections, one shelf each</h2><p>52 instant downloads, sorted so you find yours at a glance.</p></div>
+ <nav class="jump" aria-label="Collections"><a href="#c-lny">Lunar New Year 2027</a><a href="#c-zodiac">Zodiac & Feng Shui</a><a href="#c-money">Money Planners & Apps</a><a href="#c-party">Parties & Games</a><a href="#c-kids">Kids & Family</a><a href="#c-sellers">For Sellers</a></nav></div>
+ <div class="cols"><article class="col col-lny" id="c-lny">
+ <a class="cover" href="https://www.etsy.com/shop/FluxoYZ?search_query=chinese+new+year&utm_source=fluxoyz_site&utm_medium=website&utm_campaign=site_en_dec26&utm_content=col_lny" aria-label="Browse Lunar New Year 2027 on Etsy"><span class="glyph" aria-hidden="true">福</span><span class="count">From $3.99</span></a>
+ <div class="cbody"><h3>Lunar New Year 2027</h3><p>Decor, cards, red envelopes and the lunar calendar for the Goat year.</p>
+ <ul class="picks"><li><a href="https://www.etsy.com/listing/4626569546?utm_source=fluxoyz_site&utm_medium=website&utm_campaign=site_en_dec26&utm_content=pick_lny"><span>Lunar New Year Printable Bundle</span><b>$32</b></a></li><li><a href="https://www.etsy.com/listing/4626027201?utm_source=fluxoyz_site&utm_medium=website&utm_campaign=site_en_dec26&utm_content=pick_lny"><span>Lunar Calendar 2027</span><b>$12</b></a></li><li><a href="https://www.etsy.com/listing/4629917272?utm_source=fluxoyz_site&utm_medium=website&utm_campaign=site_en_dec26&utm_content=pick_lny"><span>Red Envelope Printable</span><b>$5.99</b></a></li></ul>
+ <a class="more" href="https://www.etsy.com/shop/FluxoYZ?search_query=chinese+new+year&utm_source=fluxoyz_site&utm_medium=website&utm_campaign=site_en_dec26&utm_content=col_lny">See the collection &rarr;</a></div></article><article class="col col-zodiac" id="c-zodiac">
+ <a class="cover" href="https://www.etsy.com/shop/FluxoYZ?search_query=zodiac&utm_source=fluxoyz_site&utm_medium=website&utm_campaign=site_en_dec26&utm_content=col_zodiac" aria-label="Browse Zodiac & Feng Shui on Etsy"><span class="glyph" aria-hidden="true">羊</span><span class="count">From $6.99</span></a>
+ <div class="cbody"><h3>Zodiac & Feng Shui</h3><p>Your sign, your chart, and where the wealth sits in your home this year.</p>
+ <ul class="picks"><li><a href="https://www.etsy.com/listing/4637079445?utm_source=fluxoyz_site&utm_medium=website&utm_campaign=site_en_dec26&utm_content=pick_zodiac"><span>2027 Fire Goat Abundance Kit</span><b>$6.99</b></a></li><li><a href="https://www.etsy.com/listing/4634268956?utm_source=fluxoyz_site&utm_medium=website&utm_campaign=site_en_dec26&utm_content=pick_zodiac"><span>Bazi Reading 2027, personalised</span><b>$14.99</b></a></li><li><a href="https://www.etsy.com/listing/4626573024?utm_source=fluxoyz_site&utm_medium=website&utm_campaign=site_en_dec26&utm_content=pick_zodiac"><span>Year of the Goat Gold Poster</span><b>$6</b></a></li></ul>
+ <a class="more" href="https://www.etsy.com/shop/FluxoYZ?search_query=zodiac&utm_source=fluxoyz_site&utm_medium=website&utm_campaign=site_en_dec26&utm_content=col_zodiac">See the collection &rarr;</a></div></article><article class="col col-money" id="c-money">
+ <a class="cover" href="https://www.etsy.com/shop/FluxoYZ?search_query=budget&utm_source=fluxoyz_site&utm_medium=website&utm_campaign=site_en_dec26&utm_content=col_money" aria-label="Browse Money Planners & Apps on Etsy"><span class="glyph" aria-hidden="true">¥</span><span class="count">From $4.99</span></a>
+ <div class="cbody"><h3>Money Planners & Apps</h3><p>Budgets, debt payoff and couples money, on paper or in a simple app.</p>
+ <ul class="picks"><li><a href="https://www.etsy.com/listing/4637076602?utm_source=fluxoyz_site&utm_medium=website&utm_campaign=site_en_dec26&utm_content=pick_money"><span>2027 Budget Planner</span><b>$4.99</b></a></li><li><a href="https://www.etsy.com/listing/4630515324?utm_source=fluxoyz_site&utm_medium=website&utm_campaign=site_en_dec26&utm_content=pick_money"><span>Couples Budget Spreadsheet 2027</span><b>$12.99</b></a></li><li><a href="https://www.etsy.com/listing/4632393111?utm_source=fluxoyz_site&utm_medium=website&utm_campaign=site_en_dec26&utm_content=pick_money"><span>Debt Payoff Tracker App</span><b>$4.99</b></a></li></ul>
+ <a class="more" href="https://www.etsy.com/shop/FluxoYZ?search_query=budget&utm_source=fluxoyz_site&utm_medium=website&utm_campaign=site_en_dec26&utm_content=col_money">See the collection &rarr;</a></div></article><article class="col col-party" id="c-party">
+ <a class="cover" href="https://www.etsy.com/shop/FluxoYZ?search_query=game&utm_source=fluxoyz_site&utm_medium=website&utm_campaign=site_en_dec26&utm_content=col_party" aria-label="Browse Parties & Games on Etsy"><span class="glyph" aria-hidden="true">謎</span><span class="count">From $4.99</span></a>
+ <div class="cbody"><h3>Parties & Games</h3><p>Murder mysteries and quiz nights that run themselves.</p>
+ <ul class="picks"><li><a href="https://www.etsy.com/listing/4631362162?utm_source=fluxoyz_site&utm_medium=website&utm_campaign=site_en_dec26&utm_content=pick_party"><span>New Years Eve Murder Mystery</span><b>$14.99</b></a></li><li><a href="https://www.etsy.com/listing/4631202608?utm_source=fluxoyz_site&utm_medium=website&utm_campaign=site_en_dec26&utm_content=pick_party"><span>Christmas Murder Mystery</span><b>$13.99</b></a></li><li><a href="https://www.etsy.com/listing/4629941378?utm_source=fluxoyz_site&utm_medium=website&utm_campaign=site_en_dec26&utm_content=pick_party"><span>Chinese New Year Games Bundle</span><b>$12</b></a></li></ul>
+ <a class="more" href="https://www.etsy.com/shop/FluxoYZ?search_query=game&utm_source=fluxoyz_site&utm_medium=website&utm_campaign=site_en_dec26&utm_content=col_party">See the collection &rarr;</a></div></article><article class="col col-kids" id="c-kids">
+ <a class="cover" href="https://www.etsy.com/shop/FluxoYZ?search_query=kids&utm_source=fluxoyz_site&utm_medium=website&utm_campaign=site_en_dec26&utm_content=col_kids" aria-label="Browse Kids & Family on Etsy"><span class="glyph" aria-hidden="true">燈</span><span class="count">From $3.99</span></a>
+ <div class="cbody"><h3>Kids & Family</h3><p>Lantern crafts, flashcards and fortune cookies for little hands.</p>
+ <ul class="picks"><li><a href="https://www.etsy.com/listing/4626034633?utm_source=fluxoyz_site&utm_medium=website&utm_campaign=site_en_dec26&utm_content=pick_kids"><span>Lantern Festival Kids Activities</span><b>$10</b></a></li><li><a href="https://www.etsy.com/listing/4629997032?utm_source=fluxoyz_site&utm_medium=website&utm_campaign=site_en_dec26&utm_content=pick_kids"><span>Paper Lantern Craft Template</span><b>$3.99</b></a></li><li><a href="https://www.etsy.com/listing/4629995864?utm_source=fluxoyz_site&utm_medium=website&utm_campaign=site_en_dec26&utm_content=pick_kids"><span>Chinese Flashcards with Pinyin</span><b>$4.5</b></a></li></ul>
+ <a class="more" href="https://www.etsy.com/shop/FluxoYZ?search_query=kids&utm_source=fluxoyz_site&utm_medium=website&utm_campaign=site_en_dec26&utm_content=col_kids">See the collection &rarr;</a></div></article><article class="col col-sellers" id="c-sellers">
+ <a class="cover" href="https://www.etsy.com/shop/FluxoYZ?search_query=seller&utm_source=fluxoyz_site&utm_medium=website&utm_campaign=site_en_dec26&utm_content=col_sellers" aria-label="Browse For Sellers on Etsy"><span class="glyph" aria-hidden="true">算</span><span class="count">From $4.99</span></a>
+ <div class="cbody"><h3>For Sellers</h3><p>Fee calculators and stock trackers for Etsy and resale shops.</p>
+ <ul class="picks"><li><a href="https://www.etsy.com/listing/4625161469?utm_source=fluxoyz_site&utm_medium=website&utm_campaign=site_en_dec26&utm_content=pick_sellers"><span>Etsy Seller Starter Bundle</span><b>$7.49</b></a></li><li><a href="https://www.etsy.com/listing/4631140133?utm_source=fluxoyz_site&utm_medium=website&utm_campaign=site_en_dec26&utm_content=pick_sellers"><span>Reseller Profit Tracker App</span><b>$11.99</b></a></li><li><a href="https://www.etsy.com/listing/4623063650?utm_source=fluxoyz_site&utm_medium=website&utm_campaign=site_en_dec26&utm_content=pick_sellers"><span>Etsy Fee Calculator</span><b>$4.99</b></a></li></ul>
+ <a class="more" href="https://www.etsy.com/shop/FluxoYZ?search_query=seller&utm_source=fluxoyz_site&utm_medium=website&utm_campaign=site_en_dec26&utm_content=col_sellers">See the collection &rarr;</a></div></article></div>
 </div></section>
-<div class="mq-wrap"><div class="marquee" role="region" aria-label="Como a compra funciona"><div class="marquee-track"><ul><li>Pix ou cartão em até 6x</li><li>Acesso na hora ⚡</li><li>Pagamento seguro pela Kiwify 🔒</li><li>Valores em R$ e datas em dd/mm</li><li>Feito para o Brasil 🇧🇷</li><li>Imprima em casa 🖨️</li><li>Planilhas no Excel e Google Sheets</li></ul><ul aria-hidden="true"><li>Pix ou cartão em até 6x</li><li>Acesso na hora ⚡</li><li>Pagamento seguro pela Kiwify 🔒</li><li>Valores em R$ e datas em dd/mm</li><li>Feito para o Brasil 🇧🇷</li><li>Imprima em casa 🖨️</li><li>Planilhas no Excel e Google Sheets</li></ul></div></div></div>
-<section class="section"><div class="wrap">
-  <div class="featured">
-    <div class="media"><div class="imgbox"><img src="assets/img/kit-fim-de-ano.svg" width="760" height="570" alt="Kit Fim de Ano Sem Dívidas" loading="lazy" decoding="async"></div><div class="badge-price"><div><small>só</small><span>R$ 19,90</span></div></div></div>
-    <div class="body">
-      <span class="kicker"><span class="emoji" aria-hidden="true">🔥</span>Para este fim de ano</span>
-      <h2>Kit Fim de Ano Sem Dívidas</h2>
-      <p>13º, Natal, ceia e as contas de janeiro planejados antes de o dinheiro entrar.</p>
-      <ul><li><span class="emoji" aria-hidden="true">💰</span><span>Planejamento do 13º salário</span></li><li><span class="emoji" aria-hidden="true">🎁</span><span>Orçamento de Natal, lista de presentes e amigo secreto</span></li><li><span class="emoji" aria-hidden="true">🍗</span><span>Ceia e Black Friday sem armadilha</span></li><li><span class="emoji" aria-hidden="true">🧾</span><span>Contas de janeiro: IPVA, IPTU e material escolar</span></li></ul>
-      <div class="links"><a class="btn btn-ink" href="https://pay.kiwify.com.br/gpDDOzI?utm_source=landing&amp;utm_medium=site&amp;utm_campaign=lp-nov26&amp;utm_content=kit">Comprar o Kit <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a><a class="more" href="ofertas/fim-de-ano-sem-dividas.html">Ver detalhes</a></div>
-      <p class="fine">Pix ou cartão em até 6x · Arquivo digital em PDF para imprimir.</p>
-    </div>
-  </div>
+<section class="block" id="apps"><div class="wrap">
+ <div class="head"><span class="eyebrow">Free, in your browser</span><h2>Try the apps</h2><p>No sign-up. Open, play, share the card.</p></div>
+ <div class="apps">
+  <a class="app" href="apps/iggy-judges/"><div class="ico" style="background:var(--sky-s)">&#128065;</div><h3>Iggy Judges Your Spending</h3><p>Log a purchase. Iggy gives a verdict and a share card. He is not impressed.</p><span class="go">Get judged &rarr;</span></a>
+  <a class="app" href="apps/wealth-map-2027/"><div class="ico" style="background:#f6ecd2">&#129517;</div><h3>Your 2027 Wealth Map</h3><p>Find your home's wealth corner for 2027 and what to do in every direction, in two minutes.</p><span class="go">Map my home &rarr;</span></a>
+  <a class="app" href="apps/red-envelope-challenge/"><div class="ico" style="background:#fbe3e5">&#129511;</div><h3>Red Envelope Challenge</h3><p>88 lucky red envelopes that add up to your savings goal. Save one, tap it, watch it grow.</p><span class="go">Start saving &rarr;</span></a>
+ </div></div></section>
+<section class="block" id="watch"><div class="wrap video">
+ <a class="thumb" href="https://youtu.be/tWUd1X2U4Pw" aria-label="Watch the 2027 Fire Goat money guide on YouTube"><img src="assets/img/hub-video.jpg" alt="Video thumbnail: where the wealth sits in 2027" width="1200" height="675" loading="lazy"><span class="play"></span></a>
+ <div><span class="eyebrow">On YouTube</span><h2>The 2027 Fire Goat money guide</h2><p style="color:var(--ink-2)">What the Goat year means for your money, sign by sign, and the small things to do before Lunar New Year on 6 February.</p><a class="btn btn-ghost" href="https://youtu.be/tWUd1X2U4Pw">&#9654; Watch now</a></div>
 </div></section>
-<section class="section" id="produtos" style="padding-top:12px"><div class="wrap">
-  <div class="section-head"><div><span class="kicker"><span class="emoji" aria-hidden="true">🛍️</span>Coleção</span><h2>Escolhe o teu momento.</h2></div><p>Cada produto resolve uma coisa só, do jeito mais simples possível.</p></div>
-  <div class="filters" role="group" aria-label="Filtrar por categoria"><button type="button" aria-pressed="true" data-f="all">✨ Todos</button><button type="button" aria-pressed="false" data-f="casamento">💍 Casamento</button><button type="button" aria-pressed="false" data-f="ano">📅 Agendas 2027</button><button type="button" aria-pressed="false" data-f="fim">🎄 Fim de ano</button><button type="button" aria-pressed="false" data-f="negocio">💼 Negócio</button><button type="button" aria-pressed="false" data-f="foco">🎯 Foco</button></div>
-  <div class="grid grid-4" id="product-grid"><article class="card" data-cat="casamento">
-  <div class="thumb contain"><span class="cat"><span class="emoji" aria-hidden="true">💍</span>Casamento</span><img src="assets/img/planner-casamento.svg" width="600" height="600" alt="Planner de Casamento Brasil — Planilha + Pasta do Grande Dia" loading="lazy" decoding="async"><span class="price-tag">R$ 47</span></div>
-  <div class="content">
-    <h3><a href="ofertas/planner-casamento.html">Planner de Casamento Brasil</a></h3>
-    <p>Orçamento em reais, cartório, padrinhos, Pix dos presentes e a pasta pronta para o dia.</p>
-    <div class="meta"><span class="see">Ver detalhes →</span><a class="btn btn-lime btn-sm buy" href="https://pay.kiwify.com.br/seXAGSn?utm_source=landing&amp;utm_medium=site&amp;utm_campaign=casamento&amp;utm_content=planner-casamento" aria-label="Comprar Planner de Casamento Brasil — Planilha + Pasta do Grande Dia por R$ 47">Comprar</a></div>
-  </div>
-</article><article class="card" data-cat="ano">
-  <div class="thumb"><span class="cat"><span class="emoji" aria-hidden="true">🌸</span>Agenda 2027</span><img src="assets/img/mulher-virtuosa-2027.svg" width="760" height="570" alt="Agenda da Mulher Virtuosa 2027" loading="lazy" decoding="async"><span class="price-tag">R$ 27,90</span></div>
-  <div class="content">
-    <h3><a href="ofertas/mulher-virtuosa-2027.html">Agenda da Mulher Virtuosa 2027</a></h3>
-    <p>Fé, família e finanças em um só lugar, com leitura bíblica em 52 semanas.</p>
-    <div class="meta"><span class="see">Ver detalhes →</span><a class="btn btn-lime btn-sm buy" href="https://pay.kiwify.com.br/ndzrZaI?utm_source=landing&amp;utm_medium=site&amp;utm_campaign=lp-nov26&amp;utm_content=virtuosa" aria-label="Comprar Agenda da Mulher Virtuosa 2027 por R$ 27,90">Comprar</a></div>
-  </div>
-</article><article class="card" data-cat="ano">
-  <div class="thumb"><span class="cat"><span class="emoji" aria-hidden="true">🏡</span>Agenda 2027</span><img src="assets/img/familia-crista-2027.svg" width="760" height="570" alt="Caderno Financeiro Cristão da Família 2027" loading="lazy" decoding="async"><span class="price-tag">R$ 29,90</span></div>
-  <div class="content">
-    <h3><a href="ofertas/familia-crista-2027.html">Caderno Financeiro Cristão da Família 2027</a></h3>
-    <p>Para casais e famílias: orçamento, metas e uma reunião financeira de 10 minutos por mês.</p>
-    <div class="meta"><span class="see">Ver detalhes →</span><a class="btn btn-lime btn-sm buy" href="https://pay.kiwify.com.br/xUQPfjQ?utm_source=landing&amp;utm_medium=site&amp;utm_campaign=lp-nov26&amp;utm_content=familia" aria-label="Comprar Caderno Financeiro Cristão da Família 2027 por R$ 29,90">Comprar</a></div>
-  </div>
-</article><article class="card" data-cat="ano">
-  <div class="thumb"><span class="cat"><span class="emoji" aria-hidden="true">💸</span>Agenda 2027</span><img src="assets/img/agenda-financeira-2027.svg" width="760" height="570" alt="Agenda Financeira 2027" loading="lazy" decoding="async"><span class="price-tag">R$ 24,90</span></div>
-  <div class="content">
-    <h3><a href="ofertas/agenda-financeira-2027.html">Agenda Financeira 2027</a></h3>
-    <p>Orçamento, contas, dívidas e metas de poupança, de janeiro a dezembro.</p>
-    <div class="meta"><span class="see">Ver detalhes →</span><a class="btn btn-lime btn-sm buy" href="https://pay.kiwify.com.br/mEySs1c?utm_source=landing&amp;utm_medium=site&amp;utm_campaign=lp-nov26&amp;utm_content=agenda" aria-label="Comprar Agenda Financeira 2027 por R$ 24,90">Comprar</a></div>
-  </div>
-</article><article class="card" data-cat="negocio">
-  <div class="thumb"><span class="cat"><span class="emoji" aria-hidden="true">📊</span>Negócio</span><img src="assets/img/fluxo-caixa-mei-2027.svg" width="760" height="570" alt="Planilha Fluxo de Caixa do MEI 2027" loading="lazy" decoding="async"><span class="price-tag">R$ 34,90</span></div>
-  <div class="content">
-    <h3><a href="ofertas/fluxo-caixa-mei-2027.html">Planilha Fluxo de Caixa do MEI 2027</a></h3>
-    <p>Separe o dinheiro do negócio do dinheiro de casa, com DAS e limite anual à vista.</p>
-    <div class="meta"><span class="see">Ver detalhes →</span><a class="btn btn-lime btn-sm buy" href="https://pay.kiwify.com.br/rLqLBRg?utm_source=landing&amp;utm_medium=site&amp;utm_campaign=lp-nov26&amp;utm_content=mei" aria-label="Comprar Planilha Fluxo de Caixa do MEI 2027 por R$ 34,90">Comprar</a></div>
-  </div>
-</article><article class="card" data-cat="negocio">
-  <div class="thumb"><span class="cat"><span class="emoji" aria-hidden="true">🎨</span>Negócio</span><img src="assets/img/custos-sublimacao.svg" width="760" height="570" alt="Ilustração da Calculadora de Custos para Sublimação" loading="lazy" decoding="async"><span class="price-tag">R$ 22,00</span></div>
-  <div class="content">
-    <h3><a href="ofertas/custos-sublimacao.html">Calculadora de Custos para Sublimação</a></h3>
-    <p>Para quem trabalha com personalizados e quer organizar os custos antes de definir o preço.</p>
-    <div class="meta"><span class="see">Ver detalhes →</span><a class="btn btn-lime btn-sm buy" href="https://pay.kiwify.com.br/ODxu8qK?utm_source=landing&amp;utm_medium=site&amp;utm_campaign=lp-nov26&amp;utm_content=sublimacao" aria-label="Comprar Calculadora de Custos para Sublimação por R$ 22,00">Comprar</a></div>
-  </div>
-</article><article class="card" data-cat="foco">
-  <div class="thumb"><span class="cat"><span class="emoji" aria-hidden="true">🎯</span>Foco</span><img src="assets/img/agenda-foco-2027.svg" width="760" height="570" alt="Agenda de Foco 2027" loading="lazy" decoding="async"><span class="price-tag">R$ 22,90</span></div>
-  <div class="content">
-    <h3><a href="ofertas/agenda-foco-2027.html">Agenda de Foco 2027</a></h3>
-    <p>Para quem se distrai fácil: poucas prioridades e blocos curtos de foco.</p>
-    <div class="meta"><span class="see">Ver detalhes →</span><a class="btn btn-lime btn-sm buy" href="https://pay.kiwify.com.br/nKPD2Nx" aria-label="Comprar Agenda de Foco 2027 por R$ 22,90">Comprar</a></div>
-  </div>
-</article><article class="card" data-cat="fim">
-  <div class="thumb"><span class="cat"><span class="emoji" aria-hidden="true">🎄</span>Fim de ano</span><img src="assets/img/kit-fim-de-ano.svg" width="760" height="570" alt="Kit Fim de Ano Sem Dívidas" loading="lazy" decoding="async"><span class="price-tag">R$ 19,90</span></div>
-  <div class="content">
-    <h3><a href="ofertas/fim-de-ano-sem-dividas.html">Kit Fim de Ano Sem Dívidas</a></h3>
-    <p>13º, Natal, ceia e as contas de janeiro planejados antes de o dinheiro entrar.</p>
-    <div class="meta"><span class="see">Ver detalhes →</span><a class="btn btn-lime btn-sm buy" href="https://pay.kiwify.com.br/gpDDOzI?utm_source=landing&amp;utm_medium=site&amp;utm_campaign=lp-nov26&amp;utm_content=kit" aria-label="Comprar Kit Fim de Ano Sem Dívidas por R$ 19,90">Comprar</a></div>
-  </div>
-</article></div>
-</div></section>
-<div class="mq-wrap alt"><div class="marquee alt" role="region" aria-label="Produtos"><div class="marquee-track"><ul><li>💍 Planner de Casamento Brasil</li><li>🌸 Agenda da Mulher Virtuosa 2027</li><li>🏡 Caderno Financeiro Cristão da Família 2027</li><li>💸 Agenda Financeira 2027</li><li>📊 Planilha Fluxo de Caixa do MEI 2027</li><li>🎨 Calculadora de Custos para Sublimação</li><li>🎯 Agenda de Foco 2027</li><li>🎄 Kit Fim de Ano Sem Dívidas</li></ul><ul aria-hidden="true"><li>💍 Planner de Casamento Brasil</li><li>🌸 Agenda da Mulher Virtuosa 2027</li><li>🏡 Caderno Financeiro Cristão da Família 2027</li><li>💸 Agenda Financeira 2027</li><li>📊 Planilha Fluxo de Caixa do MEI 2027</li><li>🎨 Calculadora de Custos para Sublimação</li><li>🎯 Agenda de Foco 2027</li><li>🎄 Kit Fim de Ano Sem Dívidas</li></ul></div></div></div>
-<section class="section"><div class="wrap">
-  <div class="section-head"><div><span class="kicker"><span class="emoji" aria-hidden="true">⚡</span>Simples assim</span><h2>Como funciona</h2></div></div>
-  <div class="steps">
-    <div class="step"><span class="n" data-n="01" aria-hidden="true"></span><span class="ico emoji" aria-hidden="true">🛒</span><h3>Você compra</h3><p>Pix ou cartão, em uma página segura da Kiwify.</p></div>
-    <div class="step"><span class="n" data-n="02" aria-hidden="true"></span><span class="ico emoji" aria-hidden="true">📩</span><h3>Recebe na hora</h3><p>O acesso chega logo após o pagamento, junto com o bônus quando houver.</p></div>
-    <div class="step"><span class="n" data-n="03" aria-hidden="true"></span><span class="ico emoji" aria-hidden="true">🖨️</span><h3>Imprime ou usa na tela</h3><p>PDFs em A4, em casa ou na gráfica, para uso pessoal. Planilhas no Excel ou Google Sheets.</p></div>
-  </div>
-</div></section>
-<section class="section band-dark" id="gratis"><div class="wrap">
-  <div class="section-head"><div><span class="kicker"><span class="emoji" aria-hidden="true">🎁</span>Grátis</span><h2>Calculadoras de graça</h2></div><p>Estime o 13º salário líquido de 2026 e monte o orçamento de Natal: presentes, ceia, decoração e as contas de janeiro.</p></div>
-  <div class="tools">
-    <a class="tool" href="calculadora-13o-salario/"><span class="ico emoji" aria-hidden="true">🧮</span><div><b>Calculadora de 13º salário líquido 2026</b><span>Descontos de INSS e IR estimados</span></div><span class="go" aria-hidden="true">→</span></a>
-    <a class="tool" href="calculadora-orcamento-natal/"><span class="ico emoji" aria-hidden="true">🎅</span><div><b>Calculadora de orçamento de Natal 2026</b><span>Presentes, ceia, decoração e janeiro</span></div><span class="go" aria-hidden="true">→</span></a>
-  </div>
-</div></section>
-<section class="section"><div class="wrap">
-  <div class="en-band" lang="en">
-    <div><span class="kicker"><span class="emoji" aria-hidden="true">🌎</span>Coming soon</span><h2 style="margin-top:14px">Printable planners in English.</h2><p>We are preparing our first planners for English speakers.</p></div>
-    <a class="btn btn-white" href="en/index.html">Visit the English page <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
-  </div>
-</div></section>
-<section class="section" style="padding-top:8px"><div class="wrap">
-  <div class="section-head"><div><span class="kicker"><span class="emoji" aria-hidden="true">💬</span>Dúvidas</span><h2>Perguntas frequentes</h2></div></div>
-  <div class="faq">
-    <details><summary>Vem impresso?</summary><p>Não. É um arquivo digital em PDF para você imprimir. Nenhum item físico é enviado.</p></details>
-    <details><summary>Preciso de Excel ou de algum programa?</summary><p>Para as agendas, não. Basta imprimir e preencher à mão. Também dá para preencher em um tablet com um aplicativo de anotação em PDF. As planilhas funcionam no Excel ou no Google Sheets.</p></details>
-    <details><summary>As agendas têm versículos?</summary><p>Não trazem texto bíblico. Há campos para você escrever os versículos da tradução que preferir.</p></details>
-    <details><summary>Posso pagar com Pix ou parcelado?</summary><p>Sim. O checkout da Kiwify aceita Pix e cartão em até 6x.</p></details>
-    <details><summary>Isso é aconselhamento financeiro?</summary><p>Não. É uma ferramenta de organização. Os resultados dependem de como cada pessoa a utiliza.</p></details>
-    <details><summary>Posso revender ou compartilhar os arquivos?</summary><p>Não. O uso é pessoal.</p></details>
-  </div>
+<section class="block"><div class="wrap faq"><div class="head"><h2>Questions</h2></div>
+ <details><summary>Is anything shipped to me?</summary><p>No. Everything is an instant digital download from Etsy. You print at home or at a print shop.</p></details>
+ <details><summary>Which paper sizes?</summary><p>Printables come in A4 and US Letter.</p></details>
+ <details><summary>Do I need to believe in feng shui for this to work?</summary><p>No. We keep the traditions for what they do well: rituals that make you look at your money on purpose. The tracking does the rest.</p></details>
+ <details><summary>Is this financial advice?</summary><p>No. These are planning and reflection tools. They don't predict the future.</p></details>
+ <details><summary>Who is Iggy?</summary><p>Our mascot: a hamsa hand with one big eye. He sees every purchase and he has opinions.</p></details>
 </div></section>
 </main>
-<footer class="site-footer"><div class="wrap">
-  <div class="cols">
-    <div><a class="logo" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#6C2BFF"/><path d="M8 12.5c3-3.2 5.6-3.2 8 0s5 3.2 8 0" fill="none" stroke="#C6FF3D" stroke-width="3" stroke-linecap="round"/><path d="M8 20.5c3-3.2 5.6-3.2 8 0s5 3.2 8 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><span>fluxo<b>.yz</b></span></a>
-      <p class="about">Agendas, planners e planilhas digitais para organizar o dinheiro, a rotina e os grandes momentos.</p></div>
-    <div><h4>Produtos</h4><ul>
-      <li><a href="ofertas/index.html">Todos os produtos</a></li>
-      <li><a href="ofertas/fim-de-ano-sem-dividas.html">Kit Fim de Ano</a></li>
-      <li><a href="ofertas/planner-casamento.html">Planner de Casamento</a></li>
-      <li><a href="en/index.html">English</a></li>
-      <li><a href="afiliados.html">Seja afiliado (50%)</a></li></ul></div>
-    <div><h4>Grátis</h4><ul>
-      <li><a href="calendario-2027/">Calendário 2027</a></li>
-      <li><a href="calculadora-13o-salario/">Calculadora do 13º</a></li>
-      <li><a href="calculadora-orcamento-natal/">Orçamento de Natal</a></li>
-      <li>Instagram: @fluxo.yz</li></ul></div>
-  </div>
-  <p class="footer-big" aria-hidden="true">fluxo<span>.yz</span></p>
-  <div class="legal">fluxo.yz · Autor: Yuri Pimentel · © 2026 · Produtos digitais, nenhum item físico é enviado. Preços em reais.</div>
-</div></footer>
-<script>(function(){var bs=document.querySelectorAll(".filters button"),cs=document.querySelectorAll("#product-grid .card");bs.forEach(function(b){b.addEventListener("click",function(){var f=b.dataset.f;bs.forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});cs.forEach(function(c){c.hidden=!(f==="all"||c.dataset.cat===f)})})})})()</script>
+<section class="final"><div class="wrap"><h2>Make 2027 your money year.</h2><p>The Fire Goat year starts on 4 February. Map your home and set your intentions before it does.</p>
+ <div class="ctas"><a class="btn btn-main" href="https://www.etsy.com/listing/4637079445?utm_source=fluxoyz_site&utm_medium=website&utm_campaign=site_en_dec26&utm_content=final">Get the Kit · $6.99</a><a class="btn btn-ghost" href="https://youtu.be/tWUd1X2U4Pw">&#9654; Watch the guide</a></div></div></section>
+<footer><div class="wrap"><span>&copy; 2026 fluxo.yz</span><span><a href="https://www.etsy.com/shop/FluxoYZ?utm_source=fluxoyz_site&utm_medium=website&utm_campaign=site_en_dec26&utm_content=footer">Etsy</a> · <a href="https://www.youtube.com/@fluxoyz">YouTube</a> · <a href="ofertas/" lang="pt-BR">Em português</a></span></div></footer>
 </body></html>

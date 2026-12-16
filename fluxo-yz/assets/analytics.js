@@ -41,15 +41,20 @@
     document.head.append(script);
   }
 
+  const en = (document.documentElement.lang || "").toLowerCase().startsWith("en");
+  const T = en
+    ? { prefs: "Analytics preferences", copy: "We can use Google Analytics to see which fluxo.yz pages and links get used. It's optional.", yes: "Allow", no: "No thanks" }
+    : { prefs: "Preferências de medição", copy: "Podemos usar o Google Analytics para entender quais páginas e links da fluxo.yz são usados. Essa medição é opcional.", yes: "Permitir medição", no: "Recusar" };
   const controls = document.createElement("section");
-  controls.setAttribute("aria-label", "Preferências de medição");
+  controls.className = "consent";
+  controls.setAttribute("aria-label", T.prefs);
   controls.style.cssText = "margin:1rem auto;padding:1rem;max-width:52rem;font:inherit";
   const panel = document.createElement("div");
   const copy = document.createElement("p");
-  copy.textContent = "Podemos usar o Google Analytics para entender quais páginas e links da fluxo.yz são usados. Essa medição é opcional.";
-  const change = addButton("Preferências de medição", () => { panel.hidden = !panel.hidden; });
-  const accept = addButton("Permitir medição", () => choose("yes"));
-  const reject = addButton("Recusar", () => choose("no"));
+  copy.textContent = T.copy;
+  const change = addButton(T.prefs, () => { panel.hidden = !panel.hidden; });
+  const accept = addButton(T.yes, () => choose("yes"));
+  const reject = addButton(T.no, () => choose("no"));
   panel.append(copy, accept, reject);
   controls.append(panel, change);
 
