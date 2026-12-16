@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Red Envelope Savings Challenge 2027 · fluxo.yz</title>
+<meta name="claude:search" content="A savings challenge game for the 2027 Lunar New Year. Pick a lucky goal such as 888 or 8,888, get 88 small red envelopes with amounts that add up to it, and tap each one when you save that amount. A big red envelope fills with gold as you go, and a deadpan one-eyed mascot comments at each milestone.">
+<style>
+/*
+VOICE: festive but dry; a game that quietly builds a habit.
+IDEA: a wall of lai see envelopes and one big envelope filling with gold.
+PICTURE: the big envelope with a rising gold fill, then the 88-envelope board.
+COLOUR and TYPE: lacquer red ground, gold accent, ink text; Fraunces + Inter.
+LAYOUT: goal picker, big envelope beside stats, board below.
+*/
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Inter:wght@400;600;700&display=swap');
+:root{color-scheme:light dark;--bg:light-dark(#fbf3e6,#170d0b);--ink:light-dark(#2a0f0c,#f8eadb);--mut:light-dark(#7a5a4f,#c5a996);
+ --red:#b3121f;--red2:#8c0d17;--gold:#e8b931;--card:light-dark(#fffaf1,#24130f);--line:light-dark(#ecd7bd,#3d2218)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1040px;margin:0 auto;padding:clamp(18px,3vw,40px) max(4vw,16px) 60px}
+h1{font:800 clamp(32px,5vw,50px)/1.05 Fraunces,Georgia,serif;margin:0 0 6px;text-wrap:balance}
+h2{font:700 24px/1.2 Fraunces,Georgia,serif;margin:0 0 10px}
+.lede{color:var(--mut);margin:0 0 18px;max-width:64ch}
+.top{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;align-items:center}
+@media(max-width:700px){.top{grid-template-columns:minmax(0,1fr)}.env{max-width:240px;margin:0 auto}}
+.env{width:100%}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.goals{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.goals button,.cur{font:600 16px Inter,sans-serif;min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.goals button[aria-pressed=true]{background:var(--red);color:#fff;border-color:var(--red)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
+.stats div{background:var(--bg);border-radius:12px;padding:10px 4px}
+.stats b{display:block;font:800 clamp(22px,4vw,30px)/1.1 Fraunces,serif;color:var(--red);white-space:nowrap}
+.stats span{font-size:13px;color:var(--mut)}
+.iggy{display:flex;gap:12px;align-items:center;margin-top:14px}
+.iggy svg{width:54px;height:66px;flex:none}
+.iggy p{margin:0;font-weight:600;font-style:italic}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:8px;margin-top:26px}
+.lai{position:relative;aspect-ratio:3/4;border-radius:8px;border:0;background:linear-gradient(180deg,var(--red),var(--red2));color:var(--gold);font:800 17px/1 Fraunces,serif;cursor:pointer;box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.lai::before{content:"";position:absolute;left:0;right:0;top:0;height:30%;background:rgba(0,0,0,.12);clip-path:polygon(0 0,100% 0,50% 100%);border-radius:8px 8px 0 0}
+.lai::after{content:"";position:absolute;left:50%;top:22%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--gold)}
+.lai span{position:absolute;left:0;right:0;bottom:16%}
+.lai.done{background:linear-gradient(180deg,#f1cf5c,#c89416);color:var(--red2)}
+.lai.done::after{background:var(--red)}
+.lai:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-top:22px}
+.link{background:none;border:0;color:var(--mut);text-decoration:underline;font:inherit;cursor:pointer;min-height:44px}
+footer{margin-top:34px;font-size:13px;color:var(--mut);text-align:center}
+@media (prefers-reduced-motion:no-preference){#fill{transition:height .6s ease, y .6s ease}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Red Envelope Savings Challenge 2027</h1>
+  <p class="lede">Pick a lucky goal. You get 88 small red envelopes whose amounts add up to it, with no unlucky 4s. Each time you move that amount into savings, tap the envelope. Start on Lunar New Year, 6 February 2027, or today. The year doesn't care.</p>
+
+  <div class="top">
+    <svg class="env" viewBox="0 0 200 280" role="img" aria-label="Big red envelope filling with gold">
+      <defs><clipPath id="body"><rect x="10" y="10" width="180" height="260" rx="14"/></clipPath>
+        <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6d86b"/><stop offset="1" stop-color="#c8920f"/></linearGradient></defs>
+      <rect x="10" y="10" width="180" height="260" rx="14" fill="#b3121f"/>
+      <g clip-path="url(#body)"><rect id="fill" x="10" y="270" width="180" height="0" fill="url(#gold)" opacity=".92"/></g>
+      <path d="M10 24 Q10 10 24 10 H176 Q190 10 190 24 V70 L100 120 L10 70Z" fill="#8c0d17"/>
+      <circle cx="100" cy="118" r="20" fill="#e8b931" stroke="#8c0d17" stroke-width="4"/>
+      <text x="100" y="127" text-anchor="middle" font-family="Fraunces,serif" font-weight="800" font-size="24" fill="#8c0d17">福</text>
+      <text id="pct" x="100" y="215" text-anchor="middle" font-family="Fraunces,serif" font-weight="800" font-size="40" fill="#fff">0%</text>
+    </svg>
+    <div class="panel">
+      <h2>Your goal</h2>
+      <div class="goals" id="goals"></div>
+      <div class="stats">
+        <div><b id="saved">0</b><span>saved</span></div>
+        <div><b id="left">0</b><span>to go</span></div>
+        <div><b id="count">0/88</b><span>envelopes</span></div>
+      </div>
+      <div class="iggy"><svg viewBox="0 0 400 500" aria-hidden="true"> <g stroke="#14213D" stroke-width="28" stroke-linejoin="round" fill="#14213D"><rect x="40" y="200" width="62" height="150" rx="31" transform="rotate(-18 71 275)"/><rect x="298" y="200" width="62" height="150" rx="31" transform="rotate(18 329 275)"/><rect x="112" y="70" width="58" height="190" rx="29"/><rect x="171" y="44" width="58" height="210" rx="29"/><rect x="230" y="70" width="58" height="190" rx="29"/><rect x="88" y="170" width="224" height="250" rx="100"/><rect x="148" y="400" width="36" height="62" rx="14"/><rect x="216" y="400" width="36" height="62" rx="14"/><ellipse cx="158" cy="462" rx="34" ry="17"/><ellipse cx="242" cy="462" rx="34" ry="17"/></g> <g fill="#7CC6F2"><rect x="40" y="200" width="62" height="150" rx="31" transform="rotate(-18 71 275)"/><rect x="298" y="200" width="62" height="150" rx="31" transform="rotate(18 329 275)"/><rect x="112" y="70" width="58" height="190" rx="29"/><rect x="171" y="44" width="58" height="210" rx="29"/><rect x="230" y="70" width="58" height="190" rx="29"/><rect x="88" y="170" width="224" height="250" rx="100"/><rect x="148" y="400" width="36" height="62" rx="14"/><rect x="216" y="400" width="36" height="62" rx="14"/><ellipse cx="158" cy="462" rx="34" ry="17"/><ellipse cx="242" cy="462" rx="34" ry="17"/></g>  <g stroke="#5AAEE0" stroke-width="6" stroke-linecap="round" fill="none"> <path d="M128 150 h26 M187 125 h26 M246 150 h26"/> </g> <g fill="#F4B740" stroke="#14213D" stroke-width="4"> <circle cx="141" cy="104" r="8"/><circle cx="200" cy="78" r="8"/><circle cx="259" cy="104" r="8"/> </g>  <defs><clipPath id="eyeclip"><ellipse cx="200" cy="262" rx="74" ry="62"/></clipPath></defs> <ellipse cx="200" cy="262" rx="86" ry="74" fill="#F4B740" stroke="#14213D" stroke-width="7"/> <ellipse cx="200" cy="262" rx="74" ry="62" fill="#FFFFFF"/> <g clip-path="url(#eyeclip)"> <circle cx="200" cy="270" r="36" fill="#14213D"/> <circle cx="200" cy="270" r="27" fill="#2F6FA8"/> <circle cx="200" cy="270" r="14" fill="#14213D"/> <circle cx="212" cy="260" r="7" fill="#FFFFFF"/> <rect x="121" y="195" width="158" height="64.51999999999998" fill="#4C9BD0"/> <line x1="126" y1="259.52" x2="274" y2="259.52" stroke="#14213D" stroke-width="9"/> </g> <ellipse cx="200" cy="262" rx="74" ry="62" fill="none" stroke="#14213D" stroke-width="8"/>  <rect x="142" y="166" width="116" height="12" rx="6" fill="#14213D"/>  <g stroke-linecap="round"> <line x1="104" y1="352" x2="262" y2="392" stroke="#14213D" stroke-width="44"/> <line x1="104" y1="352" x2="262" y2="392" stroke="#5AAEE0" stroke-width="22"/> <line x1="296" y1="352" x2="138" y2="392" stroke="#14213D" stroke-width="44"/> <line x1="296" y1="352" x2="138" y2="392" stroke="#7CC6F2" stroke-width="22"/> </g> <circle cx="268" cy="392" r="17" fill="#5AAEE0" stroke="#14213D" stroke-width="8"/> <circle cx="132" cy="392" r="17" fill="#7CC6F2" stroke="#14213D" stroke-width="8"/></svg><p id="iggy"></p></div>
+    </div>
+  </div>
+
+  <div class="board" id="board" aria-label="88 envelopes"></div>
+
+  <div class="tools">
+    <label>Currency <select class="cur" id="cur"><option>$</option><option>€</option><option>£</option><option>HK$</option><option>R$</option><option>¥</option></select></label>
+    <button class="link" id="reset">Start over with new envelopes</button>
+  </div>
+  <p class="lede" id="resetAsk" hidden style="margin-top:6px">Tap "Start over" again to confirm. Your ticked envelopes will be cleared.</p>
+
+  <footer>Made by fluxo.yz · old abundance wisdom, made practical for your money.<br>Your progress stays on this device. Not financial advice.</footer>
+</main>
+
+<script>
+{
+const GOALS=[888,1688,2888,8888];
+const LINES=[[0,"Eighty-eight envelopes. I'll be watching every one."],[1,"One envelope. A start. Don't get emotional."],[25,"A quarter full. Your wealth corner noticed."],[50,"Halfway. I'm not proud. I'm just... aware."],[75,"Three quarters. Even the Goat is impressed."],[100,"Full. Approved. Don't spend it on a lamp shaped like me."]];
+const $=id=>document.getElementById(id);
+let st;try{st=JSON.parse(localStorage.getItem('fyz-redenv'))}catch(_){}
+if(!st||!Array.isArray(st.env)) st={goal:888,cur:'$',env:make(888),done:[]};
+function save(){try{localStorage.setItem('fyz-redenv',JSON.stringify(st))}catch(_){}}
+
+function hasFour(n){return String(n).includes('4')}
+function make(goal){
+ // 88 amounts, none containing a 4, summing exactly to goal
+ const n=88, base=goal/n; let a=[];
+ for(let i=0;i<n;i++){let v=Math.max(1,Math.round(base*(0.3+Math.random()*1.4)));while(hasFour(v))v++;a.push(v);}
+ let diff=goal-a.reduce((s,x)=>s+x,0), guard=0;
+ while(diff!==0&&guard++<20000){const i=Math.floor(Math.random()*n),step=diff>0?1:-1,v=a[i]+step;if(v<1||hasFour(v))continue;a[i]=v;diff-=step;}
+ return a.sort(()=>Math.random()-.5);
+}
+const fmt=v=>st.cur+Math.round(v).toLocaleString();
+
+function render(){
+ $('goals').innerHTML=GOALS.map(g=>`<button data-g="${g}" aria-pressed="${g===st.goal}">${fmt(g)}</button>`).join('');
+ $('goals').querySelectorAll('button').forEach(b=>b.onclick=()=>{const g=+b.dataset.g;if(g===st.goal)return;if(st.done.length&&!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to switch';return;}st={goal:g,cur:st.cur,env:make(g),done:[]};save();render();});
+ const saved=st.done.reduce((s,i)=>s+st.env[i],0), p=Math.round(saved/st.goal*100);
+ $('saved').textContent=fmt(saved);$('left').textContent=fmt(st.goal-saved);$('count').textContent=st.done.length+'/88';
+ const h=260*saved/st.goal; $('fill').setAttribute('y',270-h); $('fill').setAttribute('height',h); $('pct').textContent=p+'%';
+ const line=LINES.filter(([t])=>t===0?true:(t===1?st.done.length>=1:p>=t)).pop(); $('iggy').textContent='“'+line[1]+'”';
+ $('board').innerHTML=st.env.map((v,i)=>`<button class="lai${st.done.includes(i)?' done':''}" data-i="${i}" aria-pressed="${st.done.includes(i)}" aria-label="Envelope of ${fmt(v)}"><span>${fmt(v)}</span></button>`).join('');
+ $('board').querySelectorAll('.lai').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,k=st.done.indexOf(i);k<0?st.done.push(i):st.done.splice(k,1);save();render();const nb=$('board').querySelector(`[data-i="${i}"]`);nb&&nb.focus();});
+ $('cur').value=st.cur;
+}
+$('cur').onchange=e=>{st.cur=e.target.value;save();render();};
+let ask=false;$('reset').onclick=()=>{if(!ask){ask=true;$('resetAsk').hidden=false;return;}ask=false;$('resetAsk').hidden=true;st={goal:st.goal,cur:st.cur,env:make(st.goal),done:[]};save();render();};
+save();render();
+}
+</script>
+</body>
+</html>
